@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urwa Tul Wusqa - Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0A0A0A;
+            --card-bg: #141414;
+            --primary-color: #E50914;
+            --text-main: #FFFFFF;
+            --text-secondary: #A3A3A3;
+            --border-color: #262626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-hire {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-hire:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            max-width: 55%;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p.subtitle {
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hero-image {
+            width: 38%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.03);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.03);
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .stat-box {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            flex: 1;
+            transition: border-color 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary-color);
+        }
+
+        .stat-box h4 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .skill-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            background-color: #1f1f1f;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background-color: var(--primary-color);
+            height: 100%;
+            transition: width 1s ease-in-out;
+        }
+
+        .percentage {
+            float: right;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: -5px;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.2);
+        }
+
+        .project-img {
+            height: 200px;
+            background-color: #0c0c0c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .project-content .meta-info {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .details-list {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .details-list li {
+            list-style: none;
+            margin-bottom: 6px;
+            color: #ccc;
+        }
+
+        .details-list span {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #0A0A0A;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 6px;
+            border: none;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #b70710;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                gap: 40px;
+                text-align: center;
+                padding: 50px 0;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image, .about-image {
+                width: 100%;
+                height: 350px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Urwa Tul <span>Wusqa</span></div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn-hire">Hire Me</a>
+        </header>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">Hi, I'm Urwa Tul Wusqa</p>
+                <h1>Digital Marketer & <span>SEO Expert</span></h1>
+                <p>I am a dynamic digital marketer and SEO expert who blends creative digital solutions with technical optimization to help brands grow and rank on search engines.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Contact Me</a>
+                    <a href="#contact" class="btn-secondary">Download CV</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="WhatsApp Image 2026-05-08 at 9.57.48 PM.jpeg" alt="Urwa Tul Wusqa">
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="dm2.jpg.jpeg" alt="Urwa Tul Wusqa">
+                </div>
+                <div class="about-text">
+                    <h3>My Professional Background</h3>
+                    <p>I am a digital marketer and SEO expert. I currently freelance on Fiverr and work as an intern at Skill Castle. I specialize in applying technical precision to modern online stores.</p>
+                    <p><strong>Education:</strong> FSc Pre-Medical from Punjab Group of Colleges. Scored 1100/1200 marks.</p>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <h4>FSc</h4>
+                            <p>Pre-Medical</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>1+ Year</h4>
+                            <p>Experience</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>10+</h4>
+                            <p>Projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <h2 class="section-title">My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Digital Marketing</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%;"></div>
+                    </div>
+                    <span class="percentage">95%</span>
+                </div>
+                <div class="skill-card">
+                    <h3>SEO (On-Page / Off-Page)</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                    <span class="percentage">92%</span>
+                </div>
+                <div class="skill-card">
+                    <h3>WordPress Development</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%;"></div>
+                    </div>
+                    <span class="percentage">88%</span>
+                </div>
+                <div class="skill-card">
+                    <h3>Shopify Development</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                    <span class="percentage">85%</span>
+                </div>
+                <div class="skill-card">
+                    <h3>Technical SEO Optimization</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                    <span class="percentage">80%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <h2 class="section-title">My <span>Projects</span></h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="WhatsApp Image 2026-05-08 at 9.59.45 PM.jpeg" alt="Digital Alchemy Project">
+                    </div>
+                    <div class="project-content">
+                        <h3>Digital Alchemy</h3>
+                        <span class="meta-info">WordPress Website Development</span>
+                        <p>Creation and implementation of a professional digital agency website platform.</p>
+                        <ul class="details-list">
+                            <li><span>Role:</span> Lead Developer</li>
+                            <li><span>Goal:</span> Establish a modern, fast, and responsive website.</li>
+                            <li><span>Strategies:</span> Clean UI, optimized elements, and rapid implementation.</li>
+                            <li><span>Impact:</span> Enhanced online presence and client conversion rate.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="WhatsApp Image 2026-05-08 at 10.00.31 PM.jpeg" alt="E-Commerce Store Project">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-Commerce Brand Store</h3>
+                        <span class="meta-info">Shopify Store Development</span>
+                        <p>Custom build and design of a responsive e-commerce store for business operations.</p>
+                        <ul class="details-list">
+                            <li><span>Role:</span> E-Commerce Developer</li>
+                            <li><span>Goal:</span> Build a conversion-focused platform for a retail brand.</li>
+                            <li><span>Strategies:</span> Seamless checkout, mobile-responsive layouts, and speed optimization.</li>
+                            <li><span>Impact:</span> Increased user engagement and improved sales tracking.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="WhatsApp Image 2026-05-08 at 10.01.18 PM.jpeg" alt="SEO Optimization Project">
+                    </div>
+                    <div class="project-content">
+                        <h3>Yoast SEO Optimization</h3>
+                        <span class="meta-info">Technical SEO Strategy</span>
+                        <p>Complete on-page and technical SEO implementation using the Yoast SEO plugin.</p>
+                        <ul class="details-list">
+                            <li><span>Role:</span> SEO Specialist</li>
+                            <li><span>Goal:</span> Elevate organic rankings and increase site visibility.</li>
+                            <li><span>Strategies:</span> Keyword placement, schema integration, and meta-data audits.</li>
+                            <li><span>Impact:</span> Achieved top ranking on search results for target keywords.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" value="abcd" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Let's discuss a project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Designed & Created by <span>Urwa Tul Wusqa</span>. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
